@@ -115,10 +115,19 @@ def broker(tmp_path, socket_enabled):
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
-    conf = tmp_path / "mosquitto.conf"
-    conf.write_text(f"listener {port} 127.0.0.1\nallow_anonymous true\nmax_queued_messages 0\n")
-    process = subprocess.Popen([binary, "-c", str(conf)], stderr=subprocess.DEVNULL)
-    time.sleep(0.5)
+    # Without a configuration file mosquitto accepts anonymous local clients.
+    log = tmp_path / "mosquitto.log"
+    with log.open("w") as output:
+        process = subprocess.Popen([binary, "-p", str(port)], stdout=output, stderr=output)
+    for _ in range(100):
+        try:
+            socket.create_connection(("127.0.0.1", port), 1).close()
+            break
+        except ConnectionRefusedError:
+            time.sleep(0.1)
+    else:
+        process.kill()
+        pytest.fail(f"mosquitto did not start: {log.read_text()}")
     yield port
     process.terminate()
     process.wait()
