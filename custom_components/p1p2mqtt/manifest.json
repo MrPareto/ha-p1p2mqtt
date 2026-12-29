@@ -1,0 +1,13 @@
+{
+  "domain": "p1p2mqtt",
+  "name": "P1P2MQTT",
+  "codeowners": ["@MrPareto"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "mqtt", "websocket_api"],
+  "documentation": "https://github.com/MrPareto/ha-p1p2mqtt",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/MrPareto/ha-p1p2mqtt/issues",
+  "mqtt": ["p1p2mqtt/+/+/+/config"],
+  "version": "0.1.0"
+}

@@ -1,0 +1,31 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Choose a bridge",
+        "data": { "bridge": "Bridge" }
+      },
+      "confirm": {
+        "title": "Add bridge",
+        "description": "Add {bridge} as a single device?",
+        "data": { "name": "Device name" }
+      },
+      "migrate": {
+        "title": "Move bridge to P1P2MQTT",
+        "description": "{bridge} currently announces {count} entities to the MQTT integration, spread over many devices.\n\nOn submit, the bridge's discovery prefix is changed to `p1p2mqtt` and all settings pending on the bridge are saved. The MQTT devices disappear and return as one device with the same entity IDs.\n\n**Every Home Assistant on this MQTT broker loses the MQTT devices.** Install this integration there too if it needs the values.",
+        "data": { "name": "Device name" }
+      }
+    },
+    "error": {
+      "no_command_topic": "The bridge has not announced a command topic. Nothing was changed.",
+      "not_confirmed": "The bridge did not confirm the change. No entities were removed. Check that it is online and try again."
+    },
+    "abort": {
+      "already_configured": "This bridge is already set up.",
+      "already_in_progress": "This bridge is already being set up.",
+      "mqtt_not_available": "The MQTT integration is not connected.",
+      "no_bridge_found": "No new P1P2MQTT bridge was found on the MQTT broker."
+    }
+  }
+}

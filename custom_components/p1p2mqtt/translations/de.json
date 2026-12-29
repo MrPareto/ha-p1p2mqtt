@@ -1,0 +1,31 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Bridge auswählen",
+        "data": { "bridge": "Bridge" }
+      },
+      "confirm": {
+        "title": "Bridge hinzufügen",
+        "description": "{bridge} als ein Gerät hinzufügen?",
+        "data": { "name": "Gerätename" }
+      },
+      "migrate": {
+        "title": "Bridge zu P1P2MQTT umziehen",
+        "description": "{bridge} meldet derzeit {count} Entitäten an die MQTT-Integration, verteilt auf viele Geräte.\n\nBeim Absenden wird das Discovery-Prefix der Bridge auf `p1p2mqtt` gestellt, und alle noch offenen Einstellungen der Bridge werden gespeichert. Die MQTT-Geräte verschwinden und kommen als ein Gerät mit denselben Entity-IDs zurück.\n\n**Jedes Home Assistant an diesem MQTT-Broker verliert die MQTT-Geräte.** Installiere diese Integration auch dort, wenn die Werte gebraucht werden.",
+        "data": { "name": "Gerätename" }
+      }
+    },
+    "error": {
+      "no_command_topic": "Die Bridge hat kein Befehls-Topic gemeldet. Es wurde nichts geändert.",
+      "not_confirmed": "Die Bridge hat die Änderung nicht bestätigt. Es wurden keine Entitäten entfernt. Prüfe, ob sie online ist, und versuche es erneut."
+    },
+    "abort": {
+      "already_configured": "Diese Bridge ist bereits eingerichtet.",
+      "already_in_progress": "Diese Bridge wird gerade eingerichtet.",
+      "mqtt_not_available": "Die MQTT-Integration ist nicht verbunden.",
+      "no_bridge_found": "Auf dem MQTT-Broker wurde keine neue P1P2MQTT-Bridge gefunden."
+    }
+  }
+}
