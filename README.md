@@ -98,7 +98,19 @@ entities:
   room: sensor.living_room_temperature
 ```
 
-Names for `entities`: `outside`, `outside2`, `fan`, `evap`, `speed`, `discharge`, `amps`, `liquid`, `mid`, `flowT`, `flowT1`, `returnT`, `flowSet`, `liters`, `bar`, `room`, `roomSet`, `tank`, `tankSet`, `heat`, `power`, `buhPower`, `cop`, `starts`, `hoursH`, `hoursC`, `hoursD`, `compressor`, `pump`, `defrost`, `buh1`, `buh2`, `gas`, `valveTank`, `cooling`, `quiet`, `err1`, `err2`.
+Names for `entities`: `outside`, `outside2`, `fan`, `evap`, `speed`, `discharge`, `amps`, `liquid`, `mid`, `flowT`, `flowT1`, `returnT`, `flowSet`, `liters`, `bar`, `room`, `roomSet`, `tank`, `tankSet`, `heat`, `power`, `powerC`, `powerD`, `buhPower`, `starts`, `hoursH`, `hoursC`, `hoursD`, `compressor`, `pump`, `defrost`, `buh1`, `buh2`, `gas`, `valveTank`, `cooling`, `quiet`, `err1`, `err2`.
+
+### Heat, electricity and COP
+
+These three come from the counters inside the heat pump and cover the compressor without the
+backup heater. The card shows the last 24 hours. It shows the totals instead while there is less
+than a day of data or less than 10 kWh of electricity, because the counters only have whole kWh.
+
+The card leaves out `Consumption_Heatpump` (W) and `COP_Realtime` on purpose. Without an external
+electricity meter the bridge estimates them from the compressor current, 230 V and the number of
+phases (parameter `P50`, 1 by default), and it ignores the power factor. On a three-phase unit we
+saw less than half of the real consumption. If you have a meter for the heat pump, send its value in
+watts to `P1P2/P/meter/U/9/Electricity_Power` at least once a minute; both sensors then use it.
 
 The drawing is a simplified schematic, not a plan of a specific model. All values are what the
 bridge reports. For `Refrigerant_2`, shown next to the evaporator, the firmware does not document

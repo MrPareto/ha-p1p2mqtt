@@ -7,7 +7,7 @@ const TEXT = {
   en: {
     outdoor: "OUTDOOR UNIT", indoor: "INDOOR UNIT", heating: "HEATING CIRCUIT", tank: "HOT WATER",
     compressor: "Compressor", exchanger: "Heat exchanger", evaporator: "Evaporator", expansion: "Expansion valve",
-    fourway: "4-way valve", buh: "Backup heater", heat: "Heat", power: "Power", target: "Target",
+    fourway: "4-way valve", buh: "Backup heater", heat: "Heat", power: "Electricity", total: "TOTAL", day: "LAST 24 H", target: "Target",
     starts: "starts", off: "off", on: "on",
     m_heat: "Heating", m_cool: "Cooling", m_dhw: "Hot water", m_defrost: "Defrosting", m_idle: "Standby", m_pump: "Pump running",
     m_offline: "Bridge offline", error: "Error", quiet: "Quiet mode", gas: "Gas boiler",
@@ -17,12 +17,12 @@ const TEXT = {
     t_comp: "Compressor speed", t_dis: "Hot gas after the compressor",
     t_liq: "Liquid refrigerant after the heat exchanger (R3T)", t_mid: "Water after the heat exchanger (R1T)",
     t_flow: "Flow temperature after the backup heater (R2T)", t_ret: "Return temperature (R4T)",
-    t_lit: "Water flow", t_bar: "Water pressure", t_set: "Flow temperature target",
+    t_perf: "Counters of the heat pump, compressor only, without the backup heater", t_lit: "Water flow", t_bar: "Water pressure", t_set: "Flow temperature target",
   },
   de: {
     outdoor: "AUSSENGERÄT", indoor: "INNENGERÄT", heating: "HEIZKREIS", tank: "WARMWASSER",
     compressor: "Verdichter", exchanger: "Wärmetauscher", evaporator: "Verdampfer", expansion: "Expansionsventil",
-    fourway: "4-Wege-Ventil", buh: "Heizstab", heat: "Wärme", power: "Strom", target: "Soll",
+    fourway: "4-Wege-Ventil", buh: "Heizstab", heat: "Wärme", power: "Strom", total: "GESAMT", day: "LETZTE 24 H", target: "Soll",
     starts: "Starts", off: "aus", on: "an",
     m_heat: "Heizen", m_cool: "Kühlen", m_dhw: "Warmwasser", m_defrost: "Abtauen", m_idle: "Bereitschaft", m_pump: "Pumpe läuft",
     m_offline: "Bridge offline", error: "Fehler", quiet: "Flüstermodus", gas: "Gaskessel",
@@ -32,12 +32,12 @@ const TEXT = {
     t_comp: "Verdichterdrehzahl", t_dis: "Heißgas nach dem Verdichter",
     t_liq: "Flüssiges Kältemittel nach dem Wärmetauscher (R3T)", t_mid: "Wasser nach dem Wärmetauscher (R1T)",
     t_flow: "Vorlauf nach dem Heizstab (R2T)", t_ret: "Rücklauf (R4T)",
-    t_lit: "Durchfluss", t_bar: "Wasserdruck", t_set: "Vorlauf-Sollwert",
+    t_perf: "Zähler der Wärmepumpe, nur Verdichter, ohne Heizstab", t_lit: "Durchfluss", t_bar: "Wasserdruck", t_set: "Vorlauf-Sollwert",
   },
   nl: {
     outdoor: "BUITENUNIT", indoor: "BINNENUNIT", heating: "VERWARMING", tank: "WARM WATER",
     compressor: "Compressor", exchanger: "Warmtewisselaar", evaporator: "Verdamper", expansion: "Expansieventiel",
-    fourway: "4-wegklep", buh: "Elektrisch element", heat: "Warmte", power: "Stroom", target: "Doel",
+    fourway: "4-wegklep", buh: "Elektrisch element", heat: "Warmte", power: "Stroom", total: "TOTAAL", day: "LAATSTE 24 U", target: "Doel",
     starts: "starts", off: "uit", on: "aan",
     m_heat: "Verwarmen", m_cool: "Koelen", m_dhw: "Warm water", m_defrost: "Ontdooien", m_idle: "Stand-by", m_pump: "Pomp draait",
     m_offline: "Bridge offline", error: "Fout", quiet: "Stille modus", gas: "Gasketel",
@@ -47,7 +47,7 @@ const TEXT = {
     t_comp: "Compressorsnelheid", t_dis: "Heet gas na de compressor",
     t_liq: "Vloeibaar koudemiddel na de warmtewisselaar (R3T)", t_mid: "Water na de warmtewisselaar (R1T)",
     t_flow: "Aanvoer na het elektrische element (R2T)", t_ret: "Retour (R4T)",
-    t_lit: "Doorstroming", t_bar: "Waterdruk", t_set: "Doeltemperatuur aanvoer",
+    t_perf: "Tellers van de warmtepomp, alleen compressor, zonder elektrisch element", t_lit: "Doorstroming", t_bar: "Waterdruk", t_set: "Doeltemperatuur aanvoer",
   },
 };
 
@@ -61,14 +61,20 @@ const E = {
   returnT: "sensor:Temperature_R4T_Return_Water", flowSet: "sensor:LWT_Setpoint",
   liters: "sensor:Flow", bar: "sensor:Water_Pressure", room: "sensor:Temperature_Room",
   roomSet: "sensor:Room_Heating_Setpoint", tank: "sensor:Temperature_R5T_DHW_Tank", tankSet: "sensor:DHW_Setpoint",
-  heat: "sensor:Production_Heatpump", power: "sensor:Consumption_Heatpump", buhPower: "sensor:Consumption_BUH",
-  cop: "sensor:COP_Realtime", starts: "sensor:Starts_Compressor", hoursH: "sensor:Hours_Compressor_Heating",
+  heat: "sensor:Energy_Produced_Compressor_Total", power: "sensor:Electricity_Consumed_Compressor_Heating",
+  powerC: "sensor:Electricity_Consumed_Compressor_Cooling", powerD: "sensor:Electricity_Consumed_Compressor_DHW",
+  buhPower: "sensor:Consumption_BUH", starts: "sensor:Starts_Compressor", hoursH: "sensor:Hours_Compressor_Heating",
   hoursC: "sensor:Hours_Compressor_Cooling", hoursD: "sensor:Hours_Compressor_DHW",
   compressor: "binary_sensor:Compressor", pump: "binary_sensor:Circulation_Pump", defrost: "binary_sensor:Defrost_Active",
   buh1: "binary_sensor:BUH", buh2: "binary_sensor:BUH_2", gas: "binary_sensor:Gasboiler_Active", valveTank: "binary_sensor:Valve_DHW_Tank",
   cooling: "binary_sensor:Climate_Cooling", quiet: "sensor:Quiet_Mode_Active",
   err1: "sensor:ErrorCode1", err2: "sensor:ErrorCode2",
 };
+
+// The counters only have whole kWh. Below this the COP of a day would be off by more than about 10 %.
+const MIN_KWH = 10;
+const POWER = ["power", "powerC", "powerD"];
+const KWH = { Wh: 0.001, kWh: 1, MWh: 1000 };
 
 const MISSING = new Set(["unavailable", "unknown", ""]);
 
@@ -182,11 +188,12 @@ const svg = (t, mono) => `
  <text class="lbl heateronly" x="750" y="282" text-anchor="middle" id="x_buh"></text>
 
  <!-- output, input and COP -->
- <g class="perf"><rect class="panel" x="716" y="304" width="118" height="206" rx="14"/>
-  <g data-e="heat"><text class="cap" x="775" y="328">${t.heat}</text><text class="num" id="x_heat" x="775" y="354"></text></g>
-  <g data-e="power"><text class="cap" x="775" y="386">${t.power}</text><text class="num" id="x_power" x="775" y="412"></text></g>
-  <path class="line" d="M732 430 H818"/>
-  <g data-e="cop"><text class="cap" x="775" y="454">COP</text><text class="num cop" id="x_cop" x="775" y="488"></text></g></g>
+ <g class="perf"><title>${t.t_perf}</title><rect class="panel" x="716" y="304" width="118" height="206" rx="14"/>
+  <text class="cap" x="775" y="327" id="x_period"></text>
+  <g data-e="heat"><text class="cap" x="775" y="351">${t.heat}</text><text class="num" id="x_heat" x="775" y="374"></text></g>
+  <g data-e="power"><text class="cap" x="775" y="400">${t.power}</text><text class="num" id="x_power" x="775" y="423"></text></g>
+  <path class="line" d="M732 436 H818"/>
+  <g><text class="cap" x="775" y="458">COP</text><text class="num cop" id="x_cop" x="775" y="490"></text></g></g>
 
  <!-- diverter valve -->
  <g data-e="valveTank" class="tankonly"><polygon class="part strong" points="828,214 828,246 850,230"/><polygon class="part strong dv-h" points="872,214 872,246 850,230"/><polygon class="part strong dv-t" points="834,252 866,252 850,230"/></g>
@@ -325,6 +332,7 @@ class P1P2MqttCard extends HTMLElement {
     // Entities show up one by one after setup, so look again while some are missing.
     if (!this._loading && (!this._ids || (this._incomplete && now - this._loadedAt > 30000))) this._load();
     if (!this._ids) return;
+    if (this._found && now - (this._dayAt || 0) > 600000) this._loadDay();
     const changed =
       !old || !this._drawn || old.language !== hass.language || Object.values(this._ids).some((id) => old.states[id] !== hass.states[id]);
     if (changed) this._draw();
@@ -355,7 +363,9 @@ class P1P2MqttCard extends HTMLElement {
     // Rebuilding restarts the animations, so only do it for something new.
     if (before === JSON.stringify([this._ids, this._deviceName])) return;
     this._built = false;
+    this._day = undefined;
     this._draw();
+    if (this._found) this._loadDay();
   }
 
   _state(key) {
@@ -381,8 +391,38 @@ class P1P2MqttCard extends HTMLElement {
     return celsius(this._num(key), this._unit(key));
   }
 
-  _watts(key) {
-    return this._num(key) * (this._unit(key) === "kW" ? 1000 : 1);
+  _kwh(key) {
+    return this._num(key) * (KWH[this._unit(key, "kWh")] ?? Number.NaN);
+  }
+
+  // Heat and electricity from the heat pump's own counters, and the COP of the two.
+  // The bridge also has values in watts, but without an external meter it only estimates them.
+  _performance() {
+    const powers = POWER.map((key) => this._kwh(key)).filter(Number.isFinite);
+    const total = { heat: this._kwh("heat"), power: powers.length ? powers.reduce((a, b) => a + b, 0) : Number.NaN };
+    return this._day?.power >= MIN_KWH ? { ...this._day, day: true } : total;
+  }
+
+  async _loadDay() {
+    this._dayAt = Date.now();
+    const ids = ["heat", ...POWER].map((key) => this._ids[key]).filter(Boolean);
+    if (!this._ids.heat || !this._ids.power) return;
+    let day;
+    try {
+      const stats = await this._hass.callWS({
+        type: "recorder/statistics_during_period",
+        start_time: new Date(Date.now() - 24 * 3600000).toISOString(),
+        statistic_ids: ids, period: "hour", types: ["change"], units: { energy: "kWh" },
+      });
+      const sum = (keys) =>
+        keys.flatMap((key) => stats[this._ids[key]] || []).reduce((total, row) => total + (row.change || 0), 0);
+      // Without a full day of data the label would be wrong.
+      if ((stats[this._ids.heat] || []).length >= 23) day = { heat: sum(["heat"]), power: sum(POWER) };
+    } catch (err) {
+      // No recorder: the totals are shown instead.
+    }
+    this._day = day;
+    this._draw();
   }
 
   _format(value, digits, unit = "") {
@@ -478,7 +518,7 @@ class P1P2MqttCard extends HTMLElement {
     set("on-ref", compressor); set("off-ref", !compressor); set("reverse", reverse); set("defrost", defrost);
     set("run", pump); set("tankc", tankMode); set("heatc", !tankMode); set("heater", heater); set("spin", spinning);
     set("hide-tank", hideTank); set("hide-heater", hideHeater);
-    set("hide-perf", !["heat", "power", "cop"].some((key) => this._state(key)));
+    set("hide-perf", !this._state("heat") || !this._state("power"));
     root.style.setProperty("--fan", `${Math.max(0.35, Math.min(4, 700 / (fan || 700)))}s`);
 
     // Refrigerant: with the 4-way valve reversed, hot gas goes to the outdoor coil.
@@ -509,11 +549,15 @@ class P1P2MqttCard extends HTMLElement {
     this._text("x_starts", this._state("starts") ? `${this._format(n("starts"), 0)} ${t.starts}` : "");
     const hours = ["hoursH", "hoursC", "hoursD"].map(n).filter(Number.isFinite);
     this._text("x_hours", hours.length ? this._format(hours.reduce((a, b) => a + b, 0), 0, "h") : "");
-    const kw = (key) => this._format(this._watts(key) / 1000, this._watts(key) >= 9950 ? 1 : 2, "kW") || "–";
-    this._text("x_heat", kw("heat"));
-    this._text("x_power", kw("power"));
-    this._text("x_cop", compressor ? this._format(n("cop"), 1) || "–" : "–");
-    this._text("x_buh", `${gas ? t.gas : t.buh} ${heater ? (n("buhPower") > 0 ? kw("buhPower") : t.on) : t.off}`);
+    const perf = this._performance();
+    this._text("x_period", perf.day ? t.day : t.total);
+    for (const key of ["heat", "power"]) {
+      const text = this._format(perf[key], 0, "kWh") || "–";
+      this._text(`x_${key}`, text);
+      this.shadowRoot.getElementById(`x_${key}`).style.fontSize = text.length > 8 ? "18px" : "";
+    }
+    this._text("x_cop", perf.power >= MIN_KWH ? this._format(perf.heat / perf.power, 1) : "–");
+    this._text("x_buh", `${gas ? t.gas : t.buh} ${heater ? t.on : t.off}`);
     this._text("x_amps", this._format(n("amps"), 1, "A"));
     let line = 472;
     for (const id of ["x_starts", "x_hours", "x_amps"]) {

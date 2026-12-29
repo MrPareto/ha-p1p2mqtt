@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- The card shows heat, electricity and COP from the heat pump's own kWh counters. The values in
+  watts are gone: without an external meter the bridge only estimates the electricity, and on a
+  three-phase unit the result was far too low.
+
 ## 0.1.0
 
 First version.

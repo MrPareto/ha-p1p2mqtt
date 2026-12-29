@@ -13,7 +13,7 @@ body:
     attributes:
       label: Versions
       description: Home Assistant, this integration and the bridge firmware
-      placeholder: "2026.12.3 / 0.1.0 / 0.9.58"
+      placeholder: "2026.12.3 / 0.1.1 / 0.9.58"
     validations:
       required: true
   - type: input
