@@ -67,7 +67,8 @@ async def test_one_device_same_ids(hass, migrated, mqtt_entry, bridge):
     assert {e.entity_id for e in er.async_entries_for_config_entry(entities, migrated.entry_id)} == {
         "sensor.bridge0_lwt_abs_heating", "sensor.bridge0_cop_cop_realtime",
         "sensor.bridge0_mode_date_time_daikin", "sensor.bridge0_15_param_param15_0e",
-        "sensor.bridge0_dhw_dhw_setpoint", "binary_sensor.bridge0_mode_compressor",
+        "sensor.bridge0_dhw_dhw_setpoint", "sensor.bridge0_fieldsettings_e_07_a223_dhw_tank_type",
+        "binary_sensor.bridge0_mode_compressor",
         "switch.bridge0_bridge_control_function", "number.bridge0_prices_gas",
         "select.bridge0_quiet_quiet_level_when_on", "button.bridge0_bridge_restart_p1p2mqtt_esp",
         "climate.bridge0_dhw_dhw_setpoint", "climate.bridge0_lwt_abs_heating",
@@ -83,6 +84,7 @@ async def test_states(hass, migrated):
 
     assert state("sensor.bridge0_cop_cop_realtime") == "4.2"
     assert state("sensor.bridge0_mode_date_time_daikin") == "Mo 2026-12-28 21:00"
+    assert state("sensor.bridge0_fieldsettings_e_07_a223_dhw_tank_type") == "4"  # value_json
     assert state("binary_sensor.bridge0_mode_compressor") == "on"
     assert state("switch.bridge0_bridge_control_function") == "on"
     assert state("number.bridge0_prices_gas") == "0.11"

@@ -46,6 +46,7 @@ ENTITIES = [
     ("sensor", _config("Mode", "Date_Time_Daikin", "M9_Date_Time_Daikin_9", stat_t=f"{P}/M/9/Date_Time_Daikin")),
     ("sensor", _config("15_param", "Param15_0E", "M1_Param15_0E_1", stat_t=f"{P}/M/1/Param15_0E")),
     ("sensor", _config("DHW", "DHW_Setpoint", "S0_DHW_Setpoint_0", stat_t=f"{P}/S/0/DHW_Setpoint", **TEMP)),
+    ("sensor", _config("FieldSettings", "E_07_A223_DHW_Tank_Type", "F_E_07", stat_t=f"{P}/F/F/E_07_A223_DHW_Tank_Type", val_tpl="{{value_json.val}}")),
     ("binary_sensor", _config("Mode", "Compressor", "S1_Compressor_1", stat_t=f"{P}/S/1/Compressor", pl_on=1, pl_off=0)),
     ("switch", _config("Bridge", "Control_Function", "A8_Control_Function_8", stat_t=f"{P}/A/8/Control_Function", cmd_t=W, pl_on="L1", pl_off="L0", stat_on=1, stat_off=0, qos=1)),
     ("number", _config("Prices", "Gas", "Gas_Number", True, stat_t=f"{P}/S/0/Gas", cmd_t=W, cmd_tpl="{{'E3D001F%04X'|format((value*100)|int)}}", min=0.01, max=990, step=0.01, mode="box", unit_of_meas="€/kWh")),
@@ -56,6 +57,7 @@ ENTITIES = [
 ]
 STATES = {
     L: "online",
+    f"{P}/F/F/E_07_A223_DHW_Tank_Type": '{"val":4, "min":0, "max":8, "stepsize":1, "bits":"00", "bitsstep":"0x00"}',
     f"{P}/A/8/Control_Function": "1",
     f"{P}/S/0/Abs_Heating": "35.0",
     f"{P}/C/9/COP_Realtime": "4.2",

@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from contextlib import suppress
 from typing import Any
 
 from homeassistant.const import EntityCategory
 from homeassistant.core import CALLBACK_TYPE, callback
 from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.template import Template
+from homeassistant.util.json import json_loads
 
 from .discovery import DiscoveredEntity
 from .hub import P1P2Hub
@@ -108,8 +110,11 @@ class P1P2Entity(Entity):
         @callback
         def received(payload: str) -> None:
             if template:
-                payload = template.async_render({"value": payload}, parse_result=False)
-                payload = payload.strip()
+                variables: dict[str, Any] = {"value": payload}
+                # Like the MQTT integration: value_json only exists for valid JSON.
+                with suppress(ValueError):
+                    variables["value_json"] = json_loads(payload)
+                payload = template.async_render(variables, parse_result=False).strip()
             setter(payload)
             self.async_refresh_state()
 
